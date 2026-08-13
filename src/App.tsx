@@ -3,6 +3,9 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import Header from './components/Header'
+import Profile from './components/Profile'
+import LeftSideMenu from './components/LeftSideMenu'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -10,6 +13,7 @@ function App() {
   return (
     <>
       <section id="center">
+        <Header />
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
@@ -28,11 +32,13 @@ function App() {
         >
           Count is {count} - onClick
         </button>
+        <Profile />
       </section>
 
       <div className="ticks"></div>
 
       <section id="next-steps">
+        <LeftSideMenu />
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
