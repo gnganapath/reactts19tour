@@ -1,13 +1,11 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 import Header from './components/Header'
 import Profile from './components/Profile'
 import LeftSideMenu from './components/LeftSideMenu'
 import Home from './components/Home'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Contact from './components/Contact'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -32,11 +30,6 @@ function App() {
           Count is {count} - onClick
         </button>
         <Profile />
-         <nav>
-            <Link to="/">Home</Link> |{" "}
-            <Link to="/Profile">Profile</Link> |{" "}
-            <Link to="/contact">Contact</Link>
-          </nav>
       </section>
 
       <div className="ticks"></div>
@@ -44,9 +37,10 @@ function App() {
       <section id="next-steps">
         <LeftSideMenu />
          <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/Profile" element={<Profile />} />
-      </Routes>
+           <Route path="/" element={<Home />} />
+           <Route path="/Profile" element={<Profile />} />
+           <Route path="/contact" element={<Contact />} />
+         </Routes>
       </section>
 
       <div className="ticks"></div>
