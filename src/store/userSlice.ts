@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
   name: "Ganapathi",
@@ -12,11 +12,11 @@ const userSlice = createSlice({
   initialState,
 
   reducers: {
-    updateName: (state, action) => {
+    updateName: (state, action: PayloadAction<string>) => {
       state.name = action.payload;
     },
 
-    updateEmail: (state, action) => {
+    updateEmail: (state, action: PayloadAction<string>) => {
       state.email = action.payload;
     }
   }

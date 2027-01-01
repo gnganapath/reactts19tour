@@ -1,22 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { HOOK_EXAMPLES } from "./hookCatalog";
 
 const LeftSideMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const userName = useSelector(
-    (state: { user: { name: string } }) => state.user.name,
-  );
+  const userName = useSelector((state: { user: { name: string } }) => state.user.name);
 
   useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+    if (!isOpen) return;
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
+      if (event.key === "Escape") setIsOpen(false);
     };
 
     window.addEventListener("keydown", closeOnEscape);
@@ -24,96 +19,73 @@ const LeftSideMenu = () => {
   }, [isOpen]);
 
   return (
-    <div className={`left-menu${isOpen ? " left-menu--open" : ""}`}>
+    <>
       <button
+        className="mobile-menu-toggle"
         type="button"
-        className="left-menu__toggle"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
-        aria-controls="left-menu-panel"
+        aria-controls="hook-navigation"
         onClick={() => setIsOpen((open) => !open)}
       >
-        <span className="left-menu__hamburger" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
+        {isOpen ? "Close menu" : "Browse examples"}
       </button>
-
       {isOpen && (
         <button
+          className="mobile-menu-backdrop"
           type="button"
-          className="left-menu__backdrop"
           aria-label="Close menu"
           onClick={() => setIsOpen(false)}
         />
       )}
-
       <aside
-        id="left-menu-panel"
-        className={`left-menu__panel${isOpen ? " left-menu__panel--open" : ""}`}
-        aria-hidden={!isOpen}
-        inert={!isOpen}
+        className={`sidebar${isOpen ? " sidebar--open" : ""}`}
+        id="hook-navigation"
+        aria-label="Example navigation"
       >
-        <div className="left-menu__heading">
-          <div>
-            <p className="left-menu__eyebrow">Welcome back</p>
-            <h2 className="left-menu__title">{userName}</h2>
-          </div>
-          <button
-            type="button"
-            className="left-menu__close"
-            aria-label="Close menu"
-            onClick={() => setIsOpen(false)}
-          >
-            x
-          </button>
+        <div className="sidebar__intro">
+          <p className="eyebrow">React 19 tour</p>
+          <p className="sidebar__welcome">Welcome, {userName}</p>
         </div>
+        <nav className="sidebar__navigation">
+          <p className="sidebar__section-title">Start here</p>
+          <NavLink to="/" end onClick={() => setIsOpen(false)} className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}>
+            <strong>Overview</strong>
+            <small>Tour introduction</small>
+          </NavLink>
 
-        <nav className="left-menu__navigation" aria-label="Main menu">
-          <p className="left-menu__section-title">Explore</p>
-          <Link
-            className="left-menu__item"
-            to="/"
+          <p className="sidebar__section-title">Hooks</p>
+          {HOOK_EXAMPLES.map((hook) => (
+            <NavLink
+              key={hook.id}
+              to={`/hooks/${hook.id}`}
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
+            >
+              <strong>{hook.name}</strong>
+              <small>{hook.description}</small>
+            </NavLink>
+          ))}
+
+          <p className="sidebar__section-title">Other examples</p>
+          <NavLink
+            to="/profile"
             onClick={() => setIsOpen(false)}
+            className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
           >
-            <span>
-              <strong>Home</strong>
-              <small>Back to the start</small>
-            </span>
-            <span className="left-menu__arrow" aria-hidden="true">
-              &gt;
-            </span>
-          </Link>
-          <Link
-            className="left-menu__item"
-            to="/Profile"
-            onClick={() => setIsOpen(false)}
-          >
-            <span>
-              <strong>Profile</strong>
-              <small>Your account and details</small>
-            </span>
-            <span className="left-menu__arrow" aria-hidden="true">
-              &gt;
-            </span>
-          </Link>
-          <Link
-            className="left-menu__item"
+            <strong>Profile</strong>
+            <small>Redux state example</small>
+          </NavLink>
+          <NavLink
             to="/contact"
             onClick={() => setIsOpen(false)}
+            className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
           >
-            <span>
-              <strong>Contact</strong>
-              <small>Get in touch</small>
-            </span>
-            <span className="left-menu__arrow" aria-hidden="true">
-              &gt;
-            </span>
-          </Link>
+            <strong>Contact</strong>
+            <small>Contact page example</small>
+          </NavLink>
         </nav>
       </aside>
-    </div>
+    </>
   );
 };
 
