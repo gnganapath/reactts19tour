@@ -1,0 +1,21 @@
+
+S.No	Version	Hook	Use
+1	16.8	useState	Local state
+2	16.8	useEffect	Sync with external systems
+3	16.8	useContext	Read context
+4	16.8	useReducer	Complex state logic
+5	16.8	useCallback	Cache a function
+6	16.8	useMemo	Cache a computed value
+7	16.8	useRef	Mutable value or DOM reference
+8	16.8	useImperativeHandle	Customise an exposed ref
+9	16.8	useLayoutEffect	Effect that runs before paint
+10	16.8	useDebugValue	Label custom hooks in DevTools
+11	18.0	useId	Stable unique IDs
+12	18.0	useTransition	Non-blocking updates
+13	18.0	useDeferredValue	Defer updating part of the UI
+14	18.0	useSyncExternalStore	Subscribe to external stores
+15	18.0	useInsertionEffect	For CSS-in-JS libraries
+16	19.0	useActionState	State of a form or async action
+17	19.0	useOptimistic	Optimistic UI updates
+18	19.0	useFormStatus (from react-dom)	Parent form's pending status
+19	19.2	useEffectEvent	Read latest values inside an effect without re-running it

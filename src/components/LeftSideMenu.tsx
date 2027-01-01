@@ -44,7 +44,7 @@ const LeftSideMenu = () => {
       >
         <div className="sidebar__intro">
           <p className="eyebrow">React 19 tour</p>
-          <p className="sidebar__welcome">Welcome, {userName}</p>
+          <p className="sidebar__welcome">Welcome to React Lab, {userName}</p>
         </div>
         <nav className="sidebar__navigation">
           <p className="sidebar__section-title">Start here</p>

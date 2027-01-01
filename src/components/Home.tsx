@@ -19,17 +19,37 @@ const Home = () => (
         Explore the hooks
       </Link>
     </section>
-    <h2 className="home-section-title">Popular starting points</h2>
-    <div className="home-card-grid">
-      {HOOK_EXAMPLES.filter((hook) =>
-        ["use-state", "use-effect", "use-context", "use-reducer"].includes(hook.id),
-      ).map((hook) => (
-        <Link className="home-hook-card" to={`/hooks/${hook.id}`} key={hook.id}>
-          <strong>{hook.name}</strong>
-          <span>{hook.description}</span>
-          <span className="home-hook-card__arrow" aria-hidden="true">→</span>
-        </Link>
-      ))}
+    <h2 className="home-section-title">Hook examples</h2>
+    <div className="hook-table-wrapper">
+      <table className="hook-table">
+        <caption className="hook-table__caption">
+          React hooks, their introduction release, scenarios, and interactive examples
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Hook</th>
+            <th scope="col">Introduced</th>
+            <th scope="col">Scenario</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          {HOOK_EXAMPLES.map((hook, index) => (
+            <tr key={hook.id}>
+              <td className="hook-table__number">{index + 1}</td>
+              <th scope="row">{hook.name}</th>
+              <td className="hook-table__introduced">{hook.introduced}</td>
+              <td>{hook.description}</td>
+              <td>
+                <Link className="hook-table__link" to={`/hooks/${hook.id}`}>
+                  Open example <span aria-hidden="true">→</span>
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </article>
 );

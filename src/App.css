@@ -17,9 +17,11 @@
 }
 
 .site-header__brand {
+  color: inherit;
   font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -0.04em;
+  text-decoration: none;
 }
 
 .site-header__brand span {
@@ -422,40 +424,85 @@ input[type="color"]:focus-visible {
   margin: 2rem 0 0.8rem;
 }
 
-.home-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.home-hook-card {
-  position: relative;
-  display: grid;
-  gap: 0.3rem;
-  padding: 1rem;
+.hook-table-wrapper {
+  overflow-x: auto;
   border: 1px solid #e8e7ef;
-  border-radius: 0.75rem;
-  color: #343148;
-  text-decoration: none;
-  transition: border-color 140ms ease, transform 140ms ease;
+  border-radius: 0.8rem;
+  background: #fff;
 }
 
-.home-hook-card:hover {
-  transform: translateY(-2px);
-  border-color: #aaa2ed;
+.hook-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.home-hook-card span {
+.hook-table__caption {
+  padding: 0.9rem 1rem;
   color: #777589;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  text-align: left;
 }
 
-.home-hook-card .home-hook-card__arrow {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  color: #6558cd;
-  font-size: 1rem;
+.hook-table th,
+.hook-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #eeedf4;
+  vertical-align: middle;
+}
+
+.hook-table thead {
+  background: #f8f7fc;
+  color: #6c6980;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hook-table tbody th {
+  color: #343148;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hook-table tbody td {
+  color: #777589;
+  font-size: 0.82rem;
+}
+
+.hook-table__number {
+  width: 2.5rem;
+  color: #9290a1 !important;
+  font-size: 0.75rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.hook-table__introduced {
+  color: #5d5878 !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+}
+
+.hook-table tbody tr:last-child th,
+.hook-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.hook-table tbody tr:hover {
+  background: #fbfaff;
+}
+
+.hook-table__link {
+  color: #5b4fc2;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hook-table__link:hover {
+  text-decoration: underline;
 }
 
 .mobile-menu-toggle,
@@ -539,10 +586,6 @@ input[type="color"]:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .home-card-grid {
-    grid-template-columns: 1fr;
-  }
-
   .demo-card {
     padding: 1.1rem;
   }
