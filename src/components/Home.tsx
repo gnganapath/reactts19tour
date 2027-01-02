@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { HOOK_EXAMPLES } from "./hookCatalog";
+import { HOOK_EXAMPLES, HOOK_GROUPS } from "./hookCatalog";
 
 const Home = () => (
   <article className="lesson home-page">
@@ -34,21 +34,28 @@ const Home = () => (
             <th scope="col">Example</th>
           </tr>
         </thead>
-        <tbody>
-          {HOOK_EXAMPLES.map((hook, index) => (
-            <tr key={hook.id}>
-              <td className="hook-table__number">{index + 1}</td>
-              <th scope="row">{hook.name}</th>
-              <td className="hook-table__introduced">{hook.introduced}</td>
-              <td>{hook.description}</td>
-              <td>
-                <Link className="hook-table__link" to={`/hooks/${hook.id}`}>
-                  Open example <span aria-hidden="true">→</span>
-                </Link>
-              </td>
+        {HOOK_GROUPS.map((group) => (
+          <tbody key={group}>
+            <tr className="hook-table__group">
+              <th colSpan={5} scope="rowgroup">{group} hooks</th>
             </tr>
-          ))}
-        </tbody>
+            {HOOK_EXAMPLES.filter((hook) => hook.group === group).map((hook) => (
+              <tr key={hook.id}>
+                <td className="hook-table__number">
+                  {HOOK_EXAMPLES.findIndex((item) => item.id === hook.id) + 1}
+                </td>
+                <th scope="row">{hook.name}</th>
+                <td className="hook-table__introduced">{hook.introduced}</td>
+                <td>{hook.description}</td>
+                <td>
+                  <Link className="hook-table__link" to={`/hooks/${hook.id}`}>
+                    Open example <span aria-hidden="true">→</span>
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </div>
   </article>

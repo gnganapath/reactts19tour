@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { HOOK_EXAMPLES } from "./hookCatalog";
+import { HOOK_EXAMPLES, HOOK_GROUPS } from "./hookCatalog";
 
 const LeftSideMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedView, setSelectedView] = useState<string>("All categories");
   const userName = useSelector((state: { user: { name: string } }) => state.user.name);
 
   useEffect(() => {
@@ -53,17 +54,60 @@ const LeftSideMenu = () => {
             <small>Tour introduction</small>
           </NavLink>
 
-          <p className="sidebar__section-title">Hooks</p>
-          {HOOK_EXAMPLES.map((hook) => (
-            <NavLink
-              key={hook.id}
-              to={`/hooks/${hook.id}`}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
+          <label className="sidebar__category-label" htmlFor="hook-category">
+            Browse hooks by category
+            <select
+              className="sidebar__category-select"
+              id="hook-category"
+              value={selectedView}
+              onChange={(event) => setSelectedView(event.target.value)}
             >
-              <strong>{hook.name}</strong>
-              <small>{hook.description}</small>
-            </NavLink>
+              <option>All categories</option>
+              {HOOK_GROUPS.map((group) => (
+                <option key={group} value={group}>{group}</option>
+              ))}
+              <option value="legacy-order">Legacy hook order (oldest first)</option>
+            </select>
+          </label>
+
+          {selectedView === "legacy-order" ? (
+            <section aria-label="Hooks in legacy introduction order">
+              <p className="sidebar__section-title">Legacy hook order</p>
+              {[...HOOK_EXAMPLES]
+                .sort((a, b) => {
+                  const yearA = Number(a.introduced.match(/\d{4}/)?.[0] ?? 0);
+                  const yearB = Number(b.introduced.match(/\d{4}/)?.[0] ?? 0);
+                  return yearA - yearB;
+                })
+                .map((hook) => (
+                  <NavLink
+                    key={hook.id}
+                    to={`/hooks/${hook.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
+                  >
+                    <strong>{hook.name}</strong>
+                    <small>{hook.introduced}</small>
+                  </NavLink>
+                ))}
+            </section>
+          ) : HOOK_GROUPS.map((group) => (
+            selectedView !== "All categories" && selectedView !== group ? null : (
+              <section key={group} aria-label={`${group} hooks`}>
+                <p className="sidebar__section-title">{group}</p>
+                {HOOK_EXAMPLES.filter((hook) => hook.group === group).map((hook) => (
+                  <NavLink
+                    key={hook.id}
+                    to={`/hooks/${hook.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className={({ isActive }) => `sidebar__link${isActive ? " is-active" : ""}`}
+                  >
+                    <strong>{hook.name}</strong>
+                    <small>{hook.description}</small>
+                  </NavLink>
+                ))}
+              </section>
+            )
           ))}
 
           <p className="sidebar__section-title">Other examples</p>

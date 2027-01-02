@@ -91,6 +91,27 @@
   margin: 1.1rem 0 0.45rem 0.7rem;
 }
 
+.sidebar__category-label {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0.5rem 1.1rem;
+  color: #747186;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.sidebar__category-select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #dedde9;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #454458;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
 .sidebar__link {
   display: block;
   margin: 0.12rem 0;
@@ -482,6 +503,16 @@ input[type="color"]:focus-visible {
   color: #5d5878 !important;
   font-size: 0.78rem !important;
   white-space: nowrap;
+}
+
+.hook-table__group th {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  background: #f8f7fc;
+  color: #5144bb;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .hook-table tbody tr:last-child th,
